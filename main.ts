@@ -1,3 +1,7 @@
+// Entry for make.fun's "Cerita Pendek Terbaik untuk Animasi AI" bounty.
+// This program writes one original Indonesian short story to
+// /output/entry.txt. The story must be at most 1000 characters.
+// The output is deterministic: the same story is written on every run.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -19,3 +23,4 @@ if (STORY.length < 1 || STORY.length > 1000 || STORY.trim().length === 0) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync(join("/output", "entry.txt"), STORY, "utf8");
+console.log(`Wrote entry.txt (${Buffer.byteLength(STORY, "utf8")} characters).`);
